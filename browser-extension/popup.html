@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CyberShield Guard</title>
+    <style>
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 16px;
+        background: #0B1120;
+        color: #F8FAFC;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 13px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        color: #38BDF8;
+      }
+      p.sub {
+        margin: 0 0 12px;
+        font-size: 11px;
+        color: #94A3B8;
+      }
+      label {
+        display: block;
+        margin: 10px 0 4px;
+        font-size: 11px;
+        color: #CBD5E1;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #1E293B;
+        background: #111827;
+        color: #F8FAFC;
+        font-size: 12px;
+      }
+      .toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 12px 0;
+        font-size: 12px;
+      }
+      button {
+        width: 100%;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 6px;
+        background: #2563EB;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 8px;
+      }
+      button.secondary {
+        background: #111827;
+        border: 1px solid #1E293B;
+      }
+      #status {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #38BDF8;
+        word-break: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CyberShield Guard</h1>
+    <p class="sub">Optional permission-based browsing protection</p>
+
+    <label for="apiBaseUrl">CyberShield Backend URL</label>
+    <input id="apiBaseUrl" type="text" placeholder="http://127.0.0.1:5000" />
+
+    <label for="extensionToken">Extension API Token (from Settings)</label>
+    <input id="extensionToken" type="password" placeholder="cs_ext_..." />
+
+    <label class="toggle">
+      <input id="autoMonitorEnabled" type="checkbox" />
+      <span>Enable automatic tab URL scanning</span>
+    </label>
+
+    <button id="saveBtn">Save Configuration</button>
+    <button id="scanTabBtn" class="secondary">Scan Current Tab Now</button>
+    <div id="status"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
